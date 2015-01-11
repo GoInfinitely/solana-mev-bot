@@ -1,4 +1,3 @@
-# !/usr/bin/python
 # -*- coding: cp1252 -*-
 #
 ##################################################################################
@@ -19,7 +18,7 @@
 ##################################################################################
 
 
-import osrframework.utils.logger
+import logger
 
 # Calling the logger when being imported
-osrframework.utils.logger.setupLogger(loggerName="osrframework.utils")
+logger.setupLogger(loggerName="osrframework.utils")
