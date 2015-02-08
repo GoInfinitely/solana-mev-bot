@@ -29,5 +29,6 @@ def returnListOfAPIKeys():
 	# The platforms that need a username and password are the following. 
 	# Uncomment the lines and change the <API_KEY> where needed.
 	#
-	#dictAPIKeys["md5crack"] = "<API_KEY>"
+	#dictAPIKeys["md5crack_com"] = "<API_KEY>"
+	#dictAPIKeys["pipl_com"] = "<API_KEY>"
 	return dictAPIKeys
