@@ -3,6 +3,8 @@
 #
 ##################################################################################
 #
+#    Copyright 2015 Félix Brezo and Yaiza Rubio (i3visio, contacto@i3visio.com)
+#
 #    This program is part of OSRFramework. You can redistribute it and/or modify
 #    it under the terms of the GNU General Public License as published by
 #    the Free Software Foundation, either version 3 of the License, or
@@ -32,11 +34,15 @@ def textToGoogleSearchUri(argv):
 
         :return:    Nothing is returned but the code of the entities is created.
     '''
-    me = MaltegoTransform()
-    #me.parseArguments(argv);
-    text = sys.argv[1]
+    me = MaltegoTransform(argv)
 
-    uriList = google.processSearch(text)
+    # Recovering the text value
+    try:
+        text = me.getVar("@value")
+    except:
+        text = me.getValue()
+
+    newEntities = google.processSearch(text)
     # This returns a dictionary like the following:
     """ 
         [{
@@ -51,13 +57,8 @@ def textToGoogleSearchUri(argv):
         ...
         ]
     """
-
-    #print json.dumps(entities, indent=2)
-    for uri in uriList:
-        newEnt = me.addEntity(uri["type"],uri["value"])
-        newEnt.setDisplayInformation("<h3>" + uri["value"] +"</h3><p>"+str(uri["attributes"])+"</p>")        
-        for extraAtt in uri["attributes"]:
-            newEnt.addAdditionalFields(str(extraAtt['type']), str(extraAtt['type']), True, str(extraAtt['value']))    
+    # Adding the new entities
+    me.addListOfEntities(newEntities)
 
     # Returning the output text...
     me.returnOutput()
