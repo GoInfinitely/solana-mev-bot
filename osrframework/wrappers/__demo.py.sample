@@ -101,7 +101,10 @@ class <DEMO>(Platform):
         
         # Definition of regular expressions to be searched in searchfy mode
         #self.fieldsRegExp["searchfy"] = {}
-        # Example of fields:
+		# These two fields are REQUIRED to grab the results
+		#self.searchfyDelimiterStart = "<div class='page-listing col-sm-12'>"
+		#self.searchfyDelimiterEnd = "<div class='row'>"        
+		# These rest of fields to extract
         #self.fieldsRegExp["searchfy"]["i3visio.location"] = ""        
         
         ################
