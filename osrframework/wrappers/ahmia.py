@@ -63,7 +63,7 @@ class Ahmia(Platform):
         self.needsCredentials = {}        
         #self.needsCredentials["phonefy"] = False
         #self.needsCredentials["usufy"] = False
-        self.needsCredentials["searchfy"] = True
+        self.needsCredentials["searchfy"] = False
         
         ###################
         # Valid queries #
@@ -105,13 +105,13 @@ class Ahmia(Platform):
         self.delimiters = {}
         # These two fields are REQUIRED to grab the results
         self.searchfyDelimiterStart = "<li class=\"hs_site\">"
-        self.searchfyDelimiterEnd = "</li>"        
+        self.searchfyDelimiterEnd = "</li>"  
         # These rest of fields to extract
         self.fieldsRegExp["searchfy"]["i3visio.date"] = {"start": "<p class=\"urlinfo\">", "end": "</p>"}
         self.fieldsRegExp["searchfy"]["i3visio.text"] = {"start": "<div class=\"urltext\">", "end": "</div>"}
-        self.fieldsRegExp["searchfy"]["i3visio.title"] = {"start": "<h3>", "end": "</h3>"}
-        self.fieldsRegExp["searchfy"]["i3visio.url"] = {"start": "<p class=\"links\">Access without Tor Browser: ", "end": "</a>"}
-        
+        self.fieldsRegExp["searchfy"]["i3visio.title"] = {"start": "<h3><a[^\<]+>", "end": "</a></h3>"}
+        #self.fieldsRegExp["searchfy"]["i3visio.uri"] = {"start": "<p class=\"links\">Access without Tor Browser: <a href=\\\"/redirect?redirect_url=", "end": "\">"}
+        self.fieldsRegExp["searchfy"]["i3visio.uri"] = {"start": "redirect_url=", "end": "\">"}
         ################
         # Fields found #
         ################
