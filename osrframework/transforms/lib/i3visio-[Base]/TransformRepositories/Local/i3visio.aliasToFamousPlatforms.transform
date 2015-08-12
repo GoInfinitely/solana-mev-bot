@@ -22,7 +22,7 @@
    </InputConstraints>
    <OutputEntities/>
    <defaultSets>
-      <Set name="i3visio"/>
+      <Set name="i3visio.usufy"/>
    </defaultSets>
    <StealthLevel>0</StealthLevel>
 </MaltegoTransform>
