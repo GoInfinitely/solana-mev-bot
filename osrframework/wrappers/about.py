@@ -38,7 +38,7 @@ class About(Platform):
             Constructor... 
         """
         self.platformName = "About"
-        self.tags = ["social", "news"]
+        self.tags = ["blog"]
 
         ########################
         # Defining valid modes #
@@ -54,7 +54,7 @@ class About(Platform):
         # Strings with the URL for each and every mode
         self.url = {}        
         #self.url["phonefy"] = "http://anyurl.com//phone/" + "<phonefy>"
-        self.url["usufy"] = "https://about.me/search/name:" + "<usufy>"       
+        self.url["usufy"] = "https://about.me/" + "<usufy>"       
         #self.url["searchfy"] = "http://anyurl.com/search/" + "<searchfy>"       
 
         ######################################
@@ -81,7 +81,7 @@ class About(Platform):
         # Strings that will imply that the query number is not appearing
         self.notFoundText = {}
         #self.notFoundText["phonefy"] = []
-        self.notFoundText["usufy"] = ["There are no people matching your search. Try removing one or more terms to see more matches."]
+        self.notFoundText["usufy"] = ["<title>about.me | your personal homepage</title>"]
         #self.notFoundText["searchfy"] = []        
         
         #########################
