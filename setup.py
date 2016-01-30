@@ -20,16 +20,25 @@
 #
 ##################################################################################
 
+import codecs
+import os
+
+here = os.path.abspath(os.path.dirname(__file__))
+
 # Importing the local scrips for the setup and taking the new version number
 import osrframework
 NEW_VERSION = osrframework.__version__
 
-#from distutils.core import setup
-import os
 
 # Ensuring that Setuptools is install
 import ez_setup
 ez_setup.use_setuptools()
+
+def read(*parts):
+    # intentionally *not* adding an encoding option to open, See:
+    #   https://github.com/pypa/virtualenv/issues/201#issuecomment-3145690
+    return codecs.open(os.path.join(here, *parts), 'r').read()
+
 
 # Depending on the place in which the project is going to be upgraded
 from setuptools import setup
@@ -176,8 +185,8 @@ setup(    name="osrframework",
         "osrframework.wrappers", 
         "osrframework.searchengines",                                        
     ],
-    long_description=read_md("./README.md"),
-#    long_description=open('README.md').read(),
+
+    long_description=read('README.rst'),
     install_requires=[
         "setuptools",
         "mechanize",
