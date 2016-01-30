@@ -1,13 +1,13 @@
-	================================================================
-	OSRFramework  Copyright (C) 2016  F. Brezo and Y. Rubio, i3visio
-	================================================================
+#	OSRFramework: Open Sources Research Framework
+
+Copyright (C) 2016  F. Brezo and Y. Rubio, i3visio
 
 [![Version in PyPI](https://img.shields.io/pypi/v/osrframework.svg)]()
 [![Downloads/Month in PyPI](https://img.shields.io/pypi/dm/osrframework.svg)]()
 [![License](https://img.shields.io/badge/license-GNU%20General%20Public%20License%20Version%203%20or%20Later-blue.svg)]()
 
-1 - Description:
-================
+## 1 - Description
+
 OSRFramework is a GPLv3+ set of libraries developed by i3visio to perform Open Source
 Intelligence tasks. They include references to a bunch of different applications 
 related to username checking, information leaks research, deep web search, regular
@@ -15,8 +15,7 @@ expressions extraction and many others. At the same time, by means of ad-hoc Mal
 transforms, OSRFramework provides a way of making these queries graphically.
 
 
-2 - License: GPLv3+
-===================
+## 2 - License: GPLv3+
 
 This is free software, and you are welcome to redistribute it under certain conditions.
 
@@ -36,16 +35,15 @@ This is free software, and you are welcome to redistribute it under certain cond
 
 For more details on this issue, check the COPYING file.
 
-3 - Installation:
-=================
+## 3 - Installation:
+
 The instructions may vary in the different OS but we encourage to run this program under Linux as some utilities may behave unstably.
 
-3.1 - General install (all systems)
------------------------------------
+### 3.1 - General install (all systems)
 
 This installation is recommended for most users. This will use the official package uploaded to pip.
 
-# 3.1.1 - Verifying the Python and pip installation
+#### 3.1.1 - Verifying the Python and pip installation
 
 First of all, on any system we should verify that we have a Python 2.7 installation and a Pip installation setup properly. Opening the terminal or the powershell, we can try the following to check your python installation:
 ```
@@ -79,7 +77,7 @@ sudo python get-pip.py
 Try again and check if the new pip version is installed.
 
 
-# 3.1.2 - Installing OSRFramework from pip
+#### 3.1.2 - Installing OSRFramework from pip
 
 Fast way to do it on any system
 ```
@@ -91,7 +89,7 @@ sudo pip install osrframework
 ```
 This will manage all the dependencies for you.
 
-# 3.1.3 - Test the installation
+#### 3.1.3 - Test the installation
 
 If everything went correctly (we hope so!), it's time for trying usufy.py, mailfy.py and so on. But we are they? They are installed in your path meaning that you can open a terminal anywhere and typing the name of the program (seems to be an improvement from previous installations...). Examples:
 ```
@@ -100,8 +98,7 @@ searchfy.py -q "i3visio"
 mailfy.py -m i3visio
 ```
 
-3.2 - Manual install for developers
------------------------------------
+### 3.2 - Manual install for developers
 
 As Python is already installed, the rest of the installation under Python 2.7 is as 
 follows:
@@ -161,8 +158,7 @@ python -c "import osrframework"
 ```
 If no error is displayed, the installation would have been performed correctly.
 
-4 - Maltego Installation
-========================
+### Maltego Installation
 
 However, to use our Maltego Transforms, you will have to download Maltego from 
 Paterva's site: 
@@ -186,7 +182,6 @@ This will create a .mtz file under the following path, which is where you will f
 <DOWNLOAD_PATH>/osrframework-master/osrframework/transforms/lib/
 ```
 
-5 - AUTHORS
-===========
+## 4 - AUTHORS
 
 This software is a personal project leaded by Yaiza Rubio ([@yrubiosec](https://twitter.com/yrubiosec)) and Félix Brezo ([@febrezo](https://twitter.com/febrezo)), both of whom conform the [i3visio](http://i3visio.com) team.
