@@ -81,7 +81,7 @@ class Aporrealos(Platform):
         # Strings that will imply that the query number is not appearing
         self.notFoundText = {}
         #self.notFoundText["phonefy"] = []
-        self.notFoundText["usufy"] = ["Lo sentimos, pero ese usuario no existe."]   
+        self.notFoundText["usufy"] = ["Lo sentimos, pero ese usuario no existe.", "<b>Critical Error</b>"]   
         #self.notFoundText["searchfy"] = []        
         
         #########################
