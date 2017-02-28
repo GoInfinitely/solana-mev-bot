@@ -27,7 +27,7 @@ from osrframework.transforms.lib.maltego import *
 from osrframework import mailfy
 
 def aliasToKnownEmails(query=None):
-    ''' 
+    '''
         Method that checks if there exist emails for a given a alias.
 
         :param query:    email to verify.
@@ -45,5 +45,3 @@ def aliasToKnownEmails(query=None):
 
 if __name__ == "__main__":
     aliasToKnownEmails(query=sys.argv[1])
-
-
