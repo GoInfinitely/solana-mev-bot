@@ -47,35 +47,10 @@ def check_reverse_whois(query=None, sleep_seconds=1):
 
     target_url = f"https://viewdns.info/reversewhois/?q={query}"
 
-    ua = 'osrframework 0.20.0'
-    ua = "Mozilla/5.0 (X11; Fedora; Linux x86_64; rv:71.0) Gecko/20100101 Firefox/71.0"
+    scraper = cfscrape.create_scraper()
+    resp = scraper.get(target_url)
 
-    headers = {
-        'User-Agent': ua
-    }
-
-    try:
-        cookies, user_agent = cfscrape.get_tokens(target_url, user_agent=ua)
-    except requests.exceptions.HTTPError as e:
-        print(f"\t[*] Unauthorised: '{str(e)}'")
-        return leaks
-
-    # Accessing the HIBP API
-    time.sleep(sleep_seconds)
-
-    # Building API query
-    try:
-        resp = requests.get(
-            target_url,
-            headers=headers,
-            cookies=cookies,
-            verify=True
-        )
-    except requests.exceptions.HTTPError as e:
-        print(f"\t[*] Unauthorised: '{str(e)}'")
-        return []
-
-    domains_found = re.findall("Registrar</td></tr><tr><td>([^<]+)</td>", resp.text)
+    domains_found = re.findall("</td></tr><tr><td>([^<]+)</td>", resp.text)
 
     # Reading the text data onto python structures
     try:
@@ -86,11 +61,6 @@ def check_reverse_whois(query=None, sleep_seconds=1):
             new["type"] = "com.i3visio.Profile"
             new["attributes"] = [
                 {
-                    "type": "com.i3visio.Domain",
-                    "value": domain,
-                    "attributes": []
-                },
-                {
                     "type": "@source",
                     "value": "viewdns.info",
                     "attributes": []
@@ -99,13 +69,28 @@ def check_reverse_whois(query=None, sleep_seconds=1):
                     "type": "@source_uri",
                     "value": target_url,
                     "attributes": []
+                },
+                {
+                    "type": "com.i3visio.Platform",
+                    "value": "Viewdns.info",
+                    "attributes": []
+                },
+                {
+                    "type": "com.i3visio.Domain",
+                    "value": domain,
+                    "attributes": []
+                },
+                {
+                    "type": "com.i3visio.Email",
+                    "value": query,
+                    "attributes": []
                 }
-            ] + general.expand_entities_from_email(query)
+            ]
             results.append(new)
     except ValueError:
         return []
-    except Exception:
-        print("ERROR: Something happenned when using View.com.")
+    except Exception as _:
+        print("ERROR: Something happenned when using ViewDNS.com.")
         return []
 
     return results
